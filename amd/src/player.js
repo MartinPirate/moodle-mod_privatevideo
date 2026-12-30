@@ -51,6 +51,12 @@ define(['core/ajax', 'core/str', 'core/log'], function(Ajax, Str, Log) {
             return;
         }
 
+        // Deterrents: no download button, picture-in-picture or casting (set here: these attributes
+        // are not in the HTML spec the template linter checks against).
+        video.setAttribute('controlsList', 'nodownload noplaybackrate noremoteplayback');
+        video.disablePictureInPicture = true;
+        video.disableRemotePlayback = true;
+
         // Deterrents: no context menu ("Save video as"), no drag-out, no download button.
         [video, stage].forEach(function(el) {
             if (el) {
@@ -100,17 +106,15 @@ define(['core/ajax', 'core/str', 'core/log'], function(Ajax, Str, Log) {
             var args = payload();
             Ajax.call([{methodname: 'mod_privatevideo_record_progress', args: args}])[0]
                 .then(function(result) {
+                    inflight = false;
                     updateUi(root, result);
                     return result;
                 })
                 .catch(function(error) {
+                    inflight = false;
                     // Put the segments back so the next beacon retries them.
                     pending = args.segments.concat(pending);
                     Log.debug('mod_privatevideo: progress beacon failed', error);
-                })
-                .then(function() {
-                    inflight = false;
-                    return null;
                 });
         };
 
@@ -195,6 +199,14 @@ define(['core/ajax', 'core/str', 'core/log'], function(Ajax, Str, Log) {
             refreshes++;
             var position = video.currentTime;
             var wasPlaying = !video.paused;
+            var resume = function() {
+                video.currentTime = position;
+                if (wasPlaying) {
+                    video.play().catch(function() {
+                        return null;
+                    });
+                }
+            };
             Ajax.call([{methodname: 'mod_privatevideo_get_stream_url', args: {cmid: cmid}}])[0]
                 .then(function(result) {
                     if (source) {
@@ -203,14 +215,7 @@ define(['core/ajax', 'core/str', 'core/log'], function(Ajax, Str, Log) {
                         video.src = result.url;
                     }
                     video.load();
-                    video.addEventListener('loadedmetadata', function() {
-                        video.currentTime = position;
-                        if (wasPlaying) {
-                            video.play().catch(function() {
-                                return null;
-                            });
-                        }
-                    }, {once: true});
+                    video.addEventListener('loadedmetadata', resume, {once: true});
                     return result;
                 })
                 .catch(function(error) {

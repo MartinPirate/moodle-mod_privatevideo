@@ -24,6 +24,7 @@ use PHPUnit\Framework\Attributes\CoversNothing;
  * @package    mod_privatevideo
  * @copyright  2026 Martin Kiragu <sirmartins6@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @coversNothing
  */
 #[CoversNothing]
 final class backup_restore_test extends \advanced_testcase {

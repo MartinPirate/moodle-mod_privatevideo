@@ -26,6 +26,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * @package    mod_privatevideo
  * @copyright  2026 Martin Kiragu <sirmartins6@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \mod_privatevideo\local\range_request
  */
 #[CoversClass(range_request::class)]
 final class range_request_test extends \basic_testcase {
@@ -59,6 +60,7 @@ final class range_request_test extends \basic_testcase {
      * @param string|null $header
      * @param int $size
      * @param array|null|false $expected
+     * @dataProvider range_provider
      */
     #[DataProvider('range_provider')]
     public function test_parse(?string $header, int $size, $expected): void {

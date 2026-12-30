@@ -28,6 +28,8 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @package    mod_privatevideo
  * @copyright  2026 Martin Kiragu <sirmartins6@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \mod_privatevideo\external\record_progress
+ * @covers \mod_privatevideo\external\get_stream_url
  */
 #[CoversClass(record_progress::class)]
 #[CoversClass(get_stream_url::class)]
