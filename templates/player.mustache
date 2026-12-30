@@ -1,0 +1,84 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_privatevideo/player
+
+    Protected video player with the viewer's own progress.
+
+    Example context (json):
+    {
+        "cmid": 5, "hasvideo": true, "streamurl": "https://example.test/mod/privatevideo/stream.php?id=5&token=a.b",
+        "mimetype": "video/mp4", "percent": 42, "watched": "1 min 3 secs", "started": true,
+        "hasthreshold": true, "threshold": 80, "thresholdmet": false,
+        "canviewreport": true, "reporturl": "https://example.test/mod/privatevideo/report.php?id=5"
+    }
+}}
+<div class="mod-privatevideo" data-region="privatevideo" data-cmid="{{cmid}}">
+    <div class="card pv-card">
+        {{#hasvideo}}
+        <div class="pv-stage" data-region="privatevideo-stage">
+            <video class="pv-video" data-region="privatevideo-player" data-cmid="{{cmid}}"
+                controls playsinline preload="metadata"
+                controlsList="nodownload noplaybackrate noremoteplayback"
+                disablePictureInPicture disableRemotePlayback
+                aria-label="{{#str}}videoplayer, mod_privatevideo{{/str}}">
+                <source src="{{streamurl}}" type="{{mimetype}}">
+                {{#str}}novideosupport, mod_privatevideo{{/str}}
+            </video>
+            <div class="pv-shield-badge" title="{{#str}}protectedstream_help, mod_privatevideo{{/str}}">
+                {{#pix}}i/lock, core{{/pix}}<span>{{#str}}protectedstream, mod_privatevideo{{/str}}</span>
+            </div>
+        </div>
+        {{/hasvideo}}
+        {{^hasvideo}}
+        <div class="pv-empty">
+            {{#pix}}i/warning, core{{/pix}}
+            <p class="mb-0">{{#str}}novideoyet, mod_privatevideo{{/str}}</p>
+        </div>
+        {{/hasvideo}}
+        <div class="card-body pv-meta">
+            <div class="pv-progress-block">
+                <div class="pv-progress-label">
+                    <span class="pv-progress-title">{{#str}}yourprogress, mod_privatevideo{{/str}}</span>
+                    <span class="pv-progress-value"><span data-region="privatevideo-percent">{{percent}}</span>%</span>
+                </div>
+                <div class="progress pv-progress" role="progressbar" aria-label="{{#str}}yourprogress, mod_privatevideo{{/str}}"
+                    aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{percent}}" data-region="privatevideo-progressbar">
+                    <div class="progress-bar {{#thresholdmet}}bg-success{{/thresholdmet}}" data-region="privatevideo-bar"
+                        style="width: {{percent}}%"></div>
+                    {{#hasthreshold}}
+                    <span class="pv-threshold-marker" style="left: {{threshold}}%" title="{{#str}}completeat, mod_privatevideo, {{threshold}}{{/str}}"></span>
+                    {{/hasthreshold}}
+                </div>
+                <div class="pv-progress-foot small text-muted">
+                    <span data-region="privatevideo-watched">{{#started}}{{#str}}watchedtime, mod_privatevideo, {{watched}}{{/str}}{{/started}}{{^started}}{{#str}}notstarted, mod_privatevideo{{/str}}{{/started}}</span>
+                    {{#hasthreshold}}
+                    <span class="pv-chip {{#thresholdmet}}pv-chip-done{{/thresholdmet}}" data-region="privatevideo-threshold" data-threshold="{{threshold}}">
+                        {{#thresholdmet}}{{#pix}}i/checked, core{{/pix}}{{/thresholdmet}}
+                        {{#str}}completeat, mod_privatevideo, {{threshold}}{{/str}}
+                    </span>
+                    {{/hasthreshold}}
+                </div>
+            </div>
+            {{#canviewreport}}
+            <a class="btn btn-outline-primary pv-report-btn" href="{{reporturl}}">
+                {{#pix}}i/report, core{{/pix}} {{#str}}watchreport, mod_privatevideo{{/str}}
+            </a>
+            {{/canviewreport}}
+        </div>
+    </div>
+</div>

@@ -1,0 +1,251 @@
+.mod-privatevideo .pv-card {
+    border: 1px solid rgba(0, 0, 0, .08);
+    border-radius: .75rem;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 4px 16px rgba(16, 24, 40, .06);
+}
+
+.mod-privatevideo .pv-stage {
+    position: relative;
+    background: #0b0f17;
+    aspect-ratio: 16 / 9;
+}
+
+.mod-privatevideo .pv-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: #0b0f17;
+    object-fit: contain;
+}
+
+.mod-privatevideo .pv-shield-badge {
+    position: absolute;
+    top: .75rem;
+    left: .75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .25rem .6rem;
+    border-radius: 999px;
+    background: rgba(11, 15, 23, .65);
+    color: #fff;
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .01em;
+    pointer-events: none;
+    backdrop-filter: blur(4px);
+}
+
+.mod-privatevideo .pv-shield-badge .icon {
+    margin: 0;
+    color: #fff;
+    font-size: .75rem;
+    width: auto;
+    height: auto;
+}
+
+.mod-privatevideo .pv-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    aspect-ratio: 16 / 9;
+    background: #f4f6f9;
+    color: #6a737b;
+}
+
+.mod-privatevideo .pv-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    padding: 1.25rem 1.5rem;
+}
+
+.mod-privatevideo .pv-progress-block {
+    flex: 1 1 320px;
+    min-width: 0;
+}
+
+.mod-privatevideo .pv-progress-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: .4rem;
+}
+
+.mod-privatevideo .pv-progress-title {
+    font-weight: 600;
+}
+
+.mod-privatevideo .pv-progress-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.mod-privatevideo .pv-progress {
+    position: relative;
+    height: .6rem;
+    border-radius: 999px;
+    background: #e9edf2;
+    overflow: visible;
+}
+
+.mod-privatevideo .pv-progress .progress-bar {
+    border-radius: 999px;
+    transition: width .6s ease;
+}
+
+.mod-privatevideo .pv-progress-sm {
+    height: .45rem;
+    flex: 1 1 auto;
+}
+
+.mod-privatevideo .pv-threshold-marker {
+    position: absolute;
+    top: -.25rem;
+    bottom: -.25rem;
+    width: 2px;
+    background: #1d2125;
+    opacity: .45;
+    border-radius: 1px;
+}
+
+.mod-privatevideo .pv-progress-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+    margin-top: .6rem;
+}
+
+.mod-privatevideo .pv-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
+    padding: .15rem .6rem;
+    border-radius: 999px;
+    background: #eef1f5;
+    color: #495057;
+    font-size: .78rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.mod-privatevideo .pv-chip .icon {
+    margin: 0;
+    font-size: .75rem;
+    width: auto;
+    height: auto;
+}
+
+.mod-privatevideo .pv-chip-done {
+    background: #e3f5ea;
+    color: #1a7f45;
+}
+
+.mod-privatevideo .pv-chip-done .icon {
+    color: #1a7f45;
+}
+
+.mod-privatevideo .pv-chip-progress {
+    background: #e7effc;
+    color: #0f47ad;
+}
+
+.mod-privatevideo .pv-report-btn {
+    white-space: nowrap;
+}
+
+/* Report */
+.mod-privatevideo .pv-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.mod-privatevideo .pv-stat {
+    padding: 1rem 1.25rem;
+    border: 1px solid rgba(0, 0, 0, .08);
+    border-radius: .75rem;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .05);
+}
+
+.mod-privatevideo .pv-stat-label {
+    color: #6a737b;
+    font-size: .8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+.mod-privatevideo .pv-stat-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-top: .25rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.mod-privatevideo .pv-report-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid rgba(0, 0, 0, .08);
+}
+
+.mod-privatevideo .pv-table th {
+    color: #6a737b;
+    font-size: .78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    border-top: 0;
+    padding: .75rem 1.25rem;
+    background: #fafbfc;
+}
+
+.mod-privatevideo .pv-table td {
+    vertical-align: middle;
+    padding: .7rem 1.25rem;
+}
+
+.mod-privatevideo .pv-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.mod-privatevideo .pv-learner {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    font-weight: 600;
+}
+
+.mod-privatevideo .pv-learner .userpicture {
+    margin: 0;
+}
+
+.mod-privatevideo .pv-col-progress {
+    width: 32%;
+}
+
+.mod-privatevideo .pv-row-progress {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+.mod-privatevideo .pv-row-percent {
+    min-width: 2.75rem;
+    text-align: right;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
