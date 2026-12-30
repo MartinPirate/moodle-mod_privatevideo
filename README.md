@@ -1,5 +1,7 @@
 # Private video (mod_privatevideo)
 
+**Requirements:** Moodle 4.5 LTS to 5.0 · PHP 8.2+ · **Maturity:** Stable (1.0.0) · [![Moodle plugin CI](https://github.com/MartinPirate/moodle-mod_privatevideo/actions/workflows/moodle-ci.yml/badge.svg)](https://github.com/MartinPirate/moodle-mod_privatevideo/actions/workflows/moodle-ci.yml)
+
 A Moodle activity module that plays a video only to the learners enrolled in the course, without
 handing them a file they can download, and records how much of it each learner actually watched.
 
@@ -55,21 +57,37 @@ Rebuilt from a private video plugin I wrote for a national Moodle e-learning pla
 |---|---|---|
 | ![Report](screenshots/teacher-watch-report.png) | ![Completion](screenshots/completion-settings.png) | ![Source](screenshots/video-source-settings.png) |
 
-## Requirements
-
-Moodle 4.5 LTS or 5.0 (developed and tested on 5.0.12), PHP 8.2+.
-
 ## Install
 
-1. Copy this folder to `mod/privatevideo` in your Moodle root (Moodle 5.1+: `public/mod/privatevideo`).
-2. Visit *Site administration > Notifications*, or run `php admin/cli/upgrade.php`.
-3. Optional settings: *Site administration > Plugins > Activity modules > Private video*
-   (token lifetime, beacon interval).
-4. In a course, add a *Private video* activity, upload an MP4/WebM file (or give a private
-   storage URL) and, under *Completion conditions*, tick "Learner must watch at least … %".
+**From the Moodle plugins directory** (after approval): download the ZIP from
+<https://moodle.org/plugins/mod_privatevideo>, or install it from *Site administration > Plugins > Install plugins*.
+
+**From a ZIP**: download the latest release ZIP from
+<https://github.com/MartinPirate/moodle-mod_privatevideo/releases> and upload it under
+*Site administration > Plugins > Install plugins*. The ZIP holds a single `privatevideo/` folder.
+
+**From Git**:
+
+```bash
+cd /path/to/moodle
+git clone https://github.com/MartinPirate/moodle-mod_privatevideo.git mod/privatevideo
+php admin/cli/upgrade.php --non-interactive
+```
+
+Either way, finish the install at *Site administration > Notifications* (or with the CLI upgrade above).
 
 For large files, check that the web server allows long-running responses. Teachers' upload size
 is limited by the course and site maximum upload size.
+
+## Configuration
+
+1. Optional site settings: *Site administration > Plugins > Activity modules > Private video*
+   (token lifetime, default 15 minutes; progress beacon interval, default 10 s).
+2. In a course, add a *Private video* activity, upload an MP4/WebM file (or give a private
+   storage URL) and, under *Completion conditions*, tick "Learner must watch at least … %".
+3. Teachers open the watch report from the activity page (*Watch report*).
+
+No third-party service, API key or subscription is needed.
 
 ## Tests
 
@@ -92,13 +110,25 @@ vendor/bin/phpunit --testsuite mod_privatevideo_testsuite
 | `tests/privacy/provider_test.php` | metadata, contexts/users, export, the three delete paths |
 | `tests/backup_restore_test.php` | duplicating the activity (backup and restore) keeps settings and the video file |
 
-Code style: `phpcs --standard=moodle` (moodlehq/moodle-cs) reports no errors or warnings.
+Code style: `phpcs --standard=moodle` (moodlehq/moodle-cs 3.10) reports no errors or warnings.
 
-The JavaScript is written as a plain AMD module (`amd/src/player.js`, copied to
-`amd/build/player.min.js`), so it needs no Grunt build. Run `grunt amd` if you prefer a minified
-build.
+The AMD module (`amd/src/player.js`) is built with Moodle's Grunt (`amd/build/player.min.js`
+plus source map). Every push runs [moodle-plugin-ci](https://github.com/moodlehq/moodle-plugin-ci)
+(phplint, phpcs, phpdoc, validate, savepoints, mustache, grunt, PHPUnit) on Moodle 4.5 and 5.0,
+PostgreSQL and MySQL: see `.github/workflows/moodle-ci.yml`.
 
-## License
+## Privacy
+
+The plugin stores, per learner and activity, the watched segments, the percentage watched,
+the last position and timestamps (`privatevideo_progress`). Nothing is sent outside the Moodle
+site: external-storage URLs are fetched by the server and never shown to the browser. The Privacy
+API provider exports this data and deletes it per context, per user and per list of users.
+
+## Issues and support
+
+Report bugs and feature requests at <https://github.com/MartinPirate/moodle-mod_privatevideo/issues>.
+
+## Licence
 
 GNU GPL v3 or later. See [LICENSE](LICENSE).
 
