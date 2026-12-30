@@ -20,6 +20,8 @@ use mod_privatevideo\completion\custom_completion;
 use mod_privatevideo\local\progress_manager;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(progress_manager::class)]
+#[CoversClass(custom_completion::class)]
 /**
  * Tests for progress recording and the watched-N% completion rule.
  *
@@ -29,8 +31,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @covers \mod_privatevideo\local\progress_manager
  * @covers \mod_privatevideo\completion\custom_completion
  */
-#[CoversClass(progress_manager::class)]
-#[CoversClass(custom_completion::class)]
 final class progress_test extends \advanced_testcase {
     /** @var \stdClass */
     private $course;

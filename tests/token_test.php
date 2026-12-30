@@ -19,6 +19,7 @@ namespace mod_privatevideo;
 use mod_privatevideo\local\token;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(token::class)]
 /**
  * Tests for the signed stream token.
  *
@@ -27,7 +28,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers \mod_privatevideo\local\token
  */
-#[CoversClass(token::class)]
 final class token_test extends \advanced_testcase {
     protected function setUp(): void {
         parent::setUp();

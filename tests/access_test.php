@@ -20,6 +20,7 @@ use mod_privatevideo\local\access;
 use mod_privatevideo\local\token;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(access::class)]
 /**
  * Tests for who may stream.
  *
@@ -28,7 +29,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers \mod_privatevideo\local\access
  */
-#[CoversClass(access::class)]
 final class access_test extends \advanced_testcase {
     /** @var \stdClass */
     private $course;

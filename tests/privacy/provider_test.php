@@ -25,6 +25,7 @@ use core_privacy\tests\provider_testcase;
 use mod_privatevideo\local\progress_manager;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(provider::class)]
 /**
  * Tests for the GDPR provider.
  *
@@ -33,7 +34,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers \mod_privatevideo\privacy\provider
  */
-#[CoversClass(provider::class)]
 final class provider_test extends provider_testcase {
     /** @var \stdClass */
     private $pv;

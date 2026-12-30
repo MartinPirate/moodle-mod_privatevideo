@@ -19,6 +19,7 @@ namespace mod_privatevideo;
 use mod_privatevideo\local\segments;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(segments::class)]
 /**
  * Tests for watched-interval arithmetic.
  *
@@ -27,7 +28,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers \mod_privatevideo\local\segments
  */
-#[CoversClass(segments::class)]
 final class segments_test extends \basic_testcase {
     public function test_merge_overlapping_and_touching(): void {
         $merged = segments::merge([[10, 20], [0, 5], [15, 30], [30.3, 40], [50, 60]]);

@@ -22,6 +22,8 @@ use mod_privatevideo\external\record_progress;
 use mod_privatevideo\local\token;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(record_progress::class)]
+#[CoversClass(get_stream_url::class)]
 /**
  * Tests for the external functions used by the player.
  *
@@ -31,8 +33,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @covers \mod_privatevideo\external\record_progress
  * @covers \mod_privatevideo\external\get_stream_url
  */
-#[CoversClass(record_progress::class)]
-#[CoversClass(get_stream_url::class)]
 final class external_test extends \advanced_testcase {
     public function test_record_progress_as_student(): void {
         global $CFG;

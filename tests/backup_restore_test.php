@@ -18,6 +18,7 @@ namespace mod_privatevideo;
 
 use PHPUnit\Framework\Attributes\CoversNothing;
 
+#[CoversNothing]
 /**
  * Backup and restore round trip (via activity duplication, which uses both).
  *
@@ -26,7 +27,6 @@ use PHPUnit\Framework\Attributes\CoversNothing;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @coversNothing
  */
-#[CoversNothing]
 final class backup_restore_test extends \advanced_testcase {
     public function test_duplicate_keeps_settings_and_video(): void {
         global $CFG, $DB;
