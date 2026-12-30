@@ -2,7 +2,7 @@
 
 ![CI](https://github.com/MartinPirate/moodle-mod_privatevideo/actions/workflows/moodle-ci.yml/badge.svg)
 
-**Requirements:** Moodle 4.5 LTS to 5.0 · PHP 8.2+ · **Maturity:** Stable (1.0.0)
+**Requirements:** Moodle 4.5 LTS to 5.0 · PHP 8.2+ · **Maturity:** Stable (1.0.1)
 
 ![Learner view: the protected player with the learner's own progress bar](screenshots/activity-player.png)
 
@@ -356,7 +356,7 @@ Moodle 5.0 on PHP 8.3 with PostgreSQL and with MySQL.
 
 ## Status and roadmap
 
-**Status:** stable, version 1.0.0, for Moodle 4.5 LTS and 5.0. Not yet listed in the Moodle
+**Status:** stable, version 1.0.1, for Moodle 4.5 LTS and 5.0. Not yet listed in the Moodle
 plugins directory (the directory link above works once it is approved).
 
 **Known limitations**
